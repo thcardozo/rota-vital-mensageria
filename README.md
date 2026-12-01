@@ -1,6 +1,6 @@
-# Rota Vital — Mensageria
+# Rota Vital - Mensageria
 
-Atividade individual 2 — Infraestrutura de Software. ElasticMQ local, compatível com SQS.
+Atividade individual 2 - Infraestrutura de Software. ElasticMQ local, compatível com SQS.
 
 ## Execução
 
