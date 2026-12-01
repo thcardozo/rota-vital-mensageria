@@ -1,0 +1,41 @@
+name: Teste de mensageria
+on: [push, workflow_dispatch]
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Executar cenários
+        shell: bash
+        run: |
+          set -e
+          mkdir -p evidencias
+          for n in 1 2; do
+            docker compose up -d
+            for i in {1..30}; do python fila.py > evidencias/fila-$n.log 2>&1 && break; sleep 2; done
+            pids=()
+            for ((i=1;i<=n;i++)); do
+              python -u consumidor.py > evidencias/cenario-$n-consumidor-$i.log 2>&1 &
+              pids+=($!)
+            done
+            sleep 2
+            python produtor.py | tee evidencias/produtor-$n.log
+            sleep 36
+            kill "${pids[@]}" || true
+            cat evidencias/cenario-$n-consumidor-*.log
+            test "$(grep -h -c 'ACK confirmado' evidencias/cenario-$n-consumidor-*.log | awk '{s+=$1} END {print s}')" -eq 20
+            grep -h 'ApproximateReceiveCount.*2' evidencias/cenario-$n-consumidor-*.log
+            if [ "$n" = 2 ]; then grep 'ACK confirmado' evidencias/cenario-2-consumidor-1.log; grep 'ACK confirmado' evidencias/cenario-2-consumidor-2.log; fi
+            docker compose down
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencias
+          path: evidencias/*.log
+      - run: docker compose down
+        if: always()
