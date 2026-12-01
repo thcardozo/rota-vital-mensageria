@@ -26,7 +26,7 @@ O workflow de integração executa os cenários e disponibiliza logs como artefa
 
 ## Uso de IA
 
-ChatGPT auxiliou na implementação, documentação e automação. A validação proposta é a execução dos testes de integração; o estudante deve conferir os resultados e compreender o código.
+Utilizei o ChatGPT e o GitHub Copilot como ferramentas de apoio ao desenvolvimento, à documentação e à compreensão dos conceitos de mensageria. A revisão do código e a validação dos resultados dos testes são de minha responsabilidade. Os testes de integração foram configurados para verificar o funcionamento da fila, dos consumidores e da reentrega das mensagens.
 
 ## Referências
 
