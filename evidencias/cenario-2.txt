@@ -1,0 +1,61 @@
+Cenário com 2 consumidor(es)
+$ python fila.py
+http://localhost:9324/000000000000/guias
+{'VisibilityTimeout': '15'}
+$ python produtor.py
+21 mensagens enviadas
+
+$ python -u consumidor.py  [processo 1]
+Consumidor PID=179
+2026-12-02T01:28:34.851710 PID=179 guia G-R-001
+ACK confirmado
+2026-12-02T01:28:35.165144 PID=179 guia G-R-004
+ACK confirmado
+2026-12-02T01:28:35.475400 PID=179 guia G-R-005
+ACK confirmado
+2026-12-02T01:28:35.784268 PID=179 guia G-R-008
+ACK confirmado
+2026-12-02T01:28:36.092982 PID=179 guia G-R-009
+ACK confirmado
+2026-12-02T01:28:36.402196 PID=179 guia G-R-012
+ACK confirmado
+2026-12-02T01:28:36.710896 PID=179 guia G-R-014
+ACK confirmado
+2026-12-02T01:28:37.020178 PID=179 guia G-R-015
+ACK confirmado
+2026-12-02T01:28:37.329217 PID=179 guia G-R-018
+ACK confirmado
+2026-12-02T01:28:37.638045 PID=179 guia G-R-020
+ACK confirmado
+2026-12-02T01:28:37.647000 falhou; volta para a fila: mensagem sem requisicaoId; {'ApproximateReceiveCount': '1'}
+2026-12-02T01:28:52.662670 falhou; volta para a fila: mensagem sem requisicaoId; {'ApproximateReceiveCount': '2'}
+2026-12-02T01:29:07.681516 falhou; volta para a fila: mensagem sem requisicaoId; {'ApproximateReceiveCount': '3'}
+
+$ python -u consumidor.py  [processo 2]
+Consumidor PID=180
+2026-12-02T01:28:34.852778 PID=180 guia G-R-002
+ACK confirmado
+2026-12-02T01:28:35.165093 PID=180 guia G-R-003
+ACK confirmado
+2026-12-02T01:28:35.475438 PID=180 guia G-R-006
+ACK confirmado
+2026-12-02T01:28:35.784211 PID=180 guia G-R-007
+ACK confirmado
+2026-12-02T01:28:36.092982 PID=180 guia G-R-010
+ACK confirmado
+2026-12-02T01:28:36.402204 PID=180 guia G-R-011
+ACK confirmado
+2026-12-02T01:28:36.710879 PID=180 guia G-R-013
+ACK confirmado
+2026-12-02T01:28:37.020097 PID=180 guia G-R-016
+ACK confirmado
+2026-12-02T01:28:37.329264 PID=180 guia G-R-017
+ACK confirmado
+2026-12-02T01:28:37.637692 PID=180 guia G-R-019
+ACK confirmado
+
+Validação da execução
+ACKs por processo: [10, 10]
+IDs válidos distintos: 20
+Contagens de recebimento da inválida: [1, 2, 3]
+Intervalo entre a primeira e a segunda tentativa: 15.016 s
